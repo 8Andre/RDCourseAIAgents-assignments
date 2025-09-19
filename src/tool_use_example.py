@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from anthropic import Anthropic
+from anthropic.types import ToolParam
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -20,9 +21,8 @@ def calculator(operation, a, b):
 def main():
     # Initialize the client
     client = Anthropic()
-
     # Define a simple calculator tool
-    tools = [
+    tools: list[ToolParam] = [
         {
             "name": "calculator",
             "description": "A simple calculator for add or multiply",
@@ -40,7 +40,7 @@ def main():
             }
         }
     ]
-
+        
     try:
         response = client.messages.create(
             model="claude-3-haiku-20240307",
@@ -66,7 +66,8 @@ def main():
 
                 # Check if all required keys are present
                 required_keys = ["operation", "a", "b"]
-                if all(key in tool_call.input for key in required_keys):
+                if (isinstance(tool_call.input, dict) and 
+                        all(key in tool_call.input for key in required_keys)):
                     result = calculator(
                         tool_call.input["operation"],
                         tool_call.input["a"],
@@ -74,7 +75,10 @@ def main():
                     )
                     print(f"Tool used - Result: {result}")
                 else:
-                    print(f"Missing keys. Got: {tool_call.input.keys()}")
+                    if isinstance(tool_call.input, dict):
+                        print(f"Missing keys. Got: {tool_call.input.keys()}")
+                    else:
+                        print(f"Invalid input format. Got: {tool_call.input}")
             elif content_block.type == "text":
                 print("Claude says:", content_block.text)
 
