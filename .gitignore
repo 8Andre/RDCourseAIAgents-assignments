@@ -3,6 +3,7 @@
 .env.local
 .env.*.local
 *.env
+.claude
 
 notebooks/
 .devcontainer/
@@ -72,3 +73,4 @@ htmlcov/
 scratch/
 temp/
 test_outputs/
+examples/

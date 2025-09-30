@@ -1,0 +1,31 @@
+# Requirements for Car Financing Agent
+
+# Core LangGraph and LangChain dependencies
+langchain>=0.1.0
+langchain-openai>=0.1.0
+langchain-community>=0.0.20
+langgraph>=0.0.40
+langsmith>=0.0.83
+
+# Tools and utilities
+tavily-python>=0.3.0
+wolframalpha>=5.0.0
+pandas>=1.5.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Environment and configuration
+python-dotenv>=1.0.0
+
+# Development and testing
+pytest>=7.0.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Visualization (optional)
+graphviz>=0.20.0
+pillow>=10.0.0
+
+# Optional: For enhanced web scraping
+selenium>=4.15.0
+playwright>=1.40.0
