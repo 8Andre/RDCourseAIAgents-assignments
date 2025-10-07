@@ -4,9 +4,14 @@
 .env.*.local
 *.env
 
+package-lock.json
+package.json
+
 notebooks/
 .devcontainer/
 requirements.txt
+examples/
+node_modules/
 
 # API keys and secrets
 secrets/
